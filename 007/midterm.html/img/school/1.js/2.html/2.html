@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គណនាថ្លៃផ្ញើយានជំនិះ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Khmer OS Battambang', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #e98080;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 30px;
+            border-right: 2px solid #d46a6a;
+        }
+
+        .info-section {
+            flex: 1;
+            padding: 30px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        h2 {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 20px;
+        }
+
+        .info-title {
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #111;
+        }
+
+        .info-detail {
+            margin-left: 15px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group label {
+            width: 130px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .input-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-container input, .input-container select {
+            width: 100%;
+            padding: 10px 35px 10px 10px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background-color: #f3aaaa;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 10px;
+            font-size: 16px;
+            color: #333;
+            pointer-events: none;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            background-color: #b31010;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .btn-calculate:hover {
+            background-color: #940d0d;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+            .form-section {
+                border-right: none;
+                border-bottom: 2px solid #d46a6a;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-section">
+        <h2>គណនាថ្លៃផ្ញើយានជំនិះ</h2>
+        
+        <div class="form-group">
+            <label>ជ្រើសរើស យានជំនិះ:</label>
+            <div class="input-container">
+                <select id="vehicleType">
+                    <option value="ឡាន">ឡាន</option>
+                    <option value="ម៉ូតូ">ម៉ូតូ</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>ម៉ោងចូល</label>
+            <div class="input-container">
+                <input type="time" id="timeIn">
+                <span class="input-icon">🕒</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>ម៉ោងចេញ</label>
+            <div class="input-container">
+                <input type="time" id="timeOut">
+                <span class="input-icon">🕒</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>ថ្លៃធ្វើដំណើរ រៀល</label>
+            <div class="input-container">
+                <input type="text" id="feeRiel" readonly placeholder="0">
+                <span class="input-icon">៛</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>ថ្លៃធ្វើដំណើរ ដុល្លារ</label>
+            <div class="input-container">
+                <input type="text" id="feeDollar" readonly placeholder="0.00">
+                <span class="input-icon">$</span>
+            </div>
+        </div>
+
+        <button class="btn-calculate" onclick="calculateFee()">គណនា</button>
+    </div>
+
+    <div class="info-section">
+        <div class="info-title">ឡាន</div>
+        <div class="info-detail">+ ប្រសិនបើផ្ញើ ≤ 8h ➔ 1h = 500៛</div>
+        <div class="info-detail">+ តែបើលើស 8h ➔ 1h = 1000៛</div>
+
+        <div class="info-title">ម៉ូតូ</div>
+        <div class="info-detail">+ ប្រសិនបើផ្ញើ ≤ 8h ➔ 1h = 200៛</div>
+        <div class="info-detail">+ តែបើលើស 8h ➔ 1h = 300៛</div>
+    </div>
+</div>
+
+<script>
+    function calculateFee() {     
+        const vehicleType = document.getElementById('vehicleType').value;
+        const timeIn = document.getElementById('timeIn').value;
+        const timeOut = document.getElementById('timeOut').value;
+
+        if (!timeIn || !timeOut) {
+            alert("សូមបញ្ចូលម៉ោងចូល និងម៉ោងចេញឱ្យបានត្រឹមត្រូវ!");
+            return;
+        }
+
+        const [hoursIn, minutesIn] = timeIn.split(':').map(Number);
+        const [hoursOut, minutesOut] = timeOut.split(':').map(Number);
+
+        let totalMinutesIn = hoursIn * 60 + minutesIn;
+        let totalMinutesOut = hoursOut * 60 + minutesOut;
+
+        if (totalMinutesOut < totalMinutesIn) {
+            totalMinutesOut += 24 * 60; 
+        }
+        let totalHours = (totalMinutesOut - totalMinutesIn) / 60;
+        totalHours = Math.ceil(totalHours); 
+        let rate = 0;
+
+        if (vehicleType === "ឡាន") {
+            if (totalHours <= 8) {
+                rate = 500;
+            } else {
+                rate = 1000;
+            }
+        } else if (vehicleType === "ម៉ូតូ") {
+            if (totalHours <= 8) {
+                rate = 200;
+            } else {
+                rate = 300;
+            }
+        }
+
+        let feeRiel = totalHours * rate;
+
+        let exchangeRate = 4000; 
+        let feeDollar = feeRiel / exchangeRate;
+
+        document.getElementById('feeRiel').value = feeRiel.toLocaleString(); // មានក្បៀសបំបែកខ្ទង់ពាន់
+        document.getElementById('feeDollar').value = feeDollar.toFixed(2);
+    }
+</script>
+
+</body>
+</html>

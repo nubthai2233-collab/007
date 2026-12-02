@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ការគណនាតម្លៃ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Khmer OS Battambang', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #e3f2fd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .calculator-card {
+            background-color: #e3f2fd;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #0c7594;
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 12px;
+            background-color: #ffffff;
+            font-size: 20px;
+            text-align: center;
+            color: #333;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .controls-container {
+            display: grid;
+            grid-template-columns: 1.2fr repeat(4, 1fr);
+            gap: 10px;
+            align-items: center;
+        }
+
+        .result-field {
+            width: 100%;
+            padding: 15px 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ffffff;
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-operator {
+            background-color: #262626;
+            color: white;
+            border: none;
+            padding: 15px 0;
+            font-size: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-operator:hover {
+            background-color: #404040;
+        }
+
+        .percent-row {
+            display: grid;
+            grid-template-columns: 1.2fr repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .empty-space {
+            grid-column: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h2>ការគណនាតម្លៃ</h2>
+    
+    <input type="number" id="num1" class="input-field" value="10" placeholder="បញ្ចូលលេខទី១">
+    <input type="number" id="num2" class="input-field" value="30" placeholder="បញ្ចូលលេខទី២">
+
+
+    <div class="controls-container">
+        <div id="result" class="result-field">= 40</div>
+        <button class="btn-operator" onclick="calculate('+')">+</button>
+        <button class="btn-operator" onclick="calculate('-')">-</button>
+        <button class="btn-operator" onclick="calculate('*')">*</button>
+        <button class="btn-operator" onclick="calculate('/')">/</button>
+    </div>
+
+    <div class="percent-row">
+        <div class="empty-space"></div>
+        <button class="btn-operator" onclick="calculate('%')">%</button>
+    </div>
+</div>
+
+<script>
+    function calculate(operator) {
+
+        const n1 = parseFloat(document.getElementById('num1').value);
+        const n2 = parseFloat(document.getElementById('num2').value);
+        const resultDiv = document.getElementById('result');
+
+        if (isNaN(n1) || !isNaN(n2) && isNaN(n2)) {
+            resultDiv.innerText = "= ០";
+            return;
+        }
+
+        let total = 0;
+
+        switch (operator) {
+            case '+':
+                total = n1 + n2;
+                break;
+            case '-':
+                total = n1 - n2;
+                break;
+            case '*':
+                total = n1 * n2;
+                break;
+            case '/':
+                if (n2 === 0) {
+                    resultDiv.innerText = "= Error";
+                    return;
+                }
+                total = n1 / n2;
+                break;
+            case '%':
+                total = (n1 / 100) * n2;
+                break;
+        }
+
+        if (!Number.isInteger(total)) {
+            total = parseFloat(total.toFixed(4));
+        }
+
+        resultDiv.innerText = "= " + total;
+    }
+</script>
+
+</body>
+</html>

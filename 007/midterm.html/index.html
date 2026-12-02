@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickTech Shop</title>
+
+    <link rel="stylesheet" href="">
+</head>
+
+<body>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 450px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+}
+
+.cart-button {
+    background: #38bdf8;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.banner {
+    background: linear-gradient(120deg, #0f172a, #0369a1);
+    color: white;
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.banner h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.container {
+    padding: 40px 7%;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000015;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-info h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #0284c7;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stock {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.product-info button {
+    width: 100%;
+    padding: 12px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00000080;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.quantity button {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.remove-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+}
+
+.summary {
+    margin-top: 20px;
+    line-height: 2;
+}
+
+.summary div {
+    display: flex;
+    justify-content: space-between;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 13px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.clear-btn {
+    background: #ef4444;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+.checkout-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.payment-options label {
+    font-weight: normal;
+}
+
+.payment-options input {
+    width: auto;
+}
+
+footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .banner h1 {
+        font-size: 28px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    .search-box {
+        order: 3;
+        flex-basis: 100%;
+    }
+}
+    </style>
+
+    <header>
+        <div class="logo">QuickTech Shop</div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                placeholder="Search products...">
+        </div>
+
+        <button class="cart-button" onclick="openCart()">
+            Cart (<span id="cartCount">0</span>)
+        </button>
+    </header>
+
+    <section class="banner">
+        <h1>Welcome to QuickTech Shop</h1>
+        <p>Best Technology Products at Affordable Prices</p>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Our Products</h2>
+
+        <div class="products" id="products">
+
+            <div class="product-card"
+                data-id="P001"
+                data-name="Wireless Mouse"
+                data-price="12.50">
+
+                <img src="/midterm.html/img/chool1.jpg"
+                    class="product-image">
+
+                <div class="product-info">
+                    <h3>Wireless Mouse</h3>
+                    <p class="price">$12.50</p>
+                    <p class="stock">Stock: 19</p>
+
+                    <button onclick="addToCart('P001')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card"
+                data-id="P002"
+                data-name="Mechanical Keyboard"
+                data-price="24.00">
+
+                <img src="/midterm.html/img/school2.jpg"
+                    class="product-image">
+
+                <div class="product-info">
+                    <h3>Mechanical Keyboard</h3>
+                    <p class="price">$24.00</p>
+                    <p class="stock">Stock: 14</p>
+
+                    <button onclick="addToCart('P002')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card"
+                data-id="P003"
+                data-name="JBL Headphones"
+                data-price="8.75">
+
+                <img src="/midterm.html/img/school3.jpg"
+                    class="product-image">
+
+                <div class="product-info">
+                    <h3>JBL Headphones</h3>
+                    <p class="price">$8.75</p>
+                    <p class="stock">Stock: 29</p>
+
+                    <button onclick="addToCart('P003')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card"
+                data-id="P004"
+                data-name="Redmagic 11 Pro"
+                data-price="1199.00">
+
+                <img src="/midterm.html/img/school4.png"
+                    class="product-image">
+
+                <div class="product-info">
+                    <h3>Redmagic 11 Pro</h3>
+                    <p class="price">$1199.00</p>
+                    <p class="stock">Stock: 10</p>
+
+                    <button onclick="addToCart('P004')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card"
+                data-id="P002"
+                data-name="Mechanical Keyboard"
+                data-price="$1,699 ">
+
+                <img src="/midterm.html/img/chool5.jpg"
+                    class="product-image">
+
+                <div class="product-info">
+                    <h3>ASUS ROG Strix SCAR II </h3>
+                    <p class="price">$1,699 </p>
+                    <p class="stock">Stock: 14</p>
+
+                    <button onclick="addToCart('P002')">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn" onclick="closeCart()">×</button>
+            </div>
+
+            <div id="cartItems">
+                <div class="empty">Your cart is empty</div>
+            </div>
+
+            <div class="summary">
+                <div>
+                    <span>Subtotal</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+
+                <div>
+                    <span>VAT (10%)</span>
+                    <span id="vat">$0.00</span>
+                </div>
+
+                <div class="total">
+                    <span>Total</span>
+                    <span id="total">$0.00</span>
+                </div>
+            </div>
+
+            <button class="main-btn" onclick="openCheckout()">
+                Checkout
+            </button>
+
+            <button class="main-btn clear-btn" onclick="clearCart()">
+                Clear Cart
+            </button>
+
+        </div>
+    </div>
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-btn"
+                        onclick="closeCheckout()">×</button>
+            </div>
+
+            <form class="checkout-form" id="checkoutForm">
+
+                <label>Full Name</label>
+                <input type="text" id="customerName" required>
+
+                <label>Phone Number</label>
+                <input type="tel" id="customerPhone" required>
+
+                <label>Delivery Address</label>
+                <textarea id="customerAddress" required></textarea>
+
+                <label>Payment Method</label>
+
+                <div class="payment-options">
+                    <label>
+                        <input type="radio" name="payment"
+                            value="Cash on delivery" checked>
+                        Cash on Delivery
+                    </label>
+
+                    <label>
+                        <input type="radio" name="payment"
+                            value="ABA KHQR">
+                        ABA KHQR
+                    </label>
+
+                    <label>
+                        <input type="radio" name="payment"
+                            value="Credit Card">
+                        Credit Card
+                    </label>
+                </div>
+
+                <div class="summary">
+                    <div class="total">
+                        <span>Amount to Pay</span>
+                        <span id="checkoutTotal">$0.00</span>
+                    </div>
+
+                    <div>
+                        <span>Approx. in Riel</span>
+                        <span id="checkoutRiel">0 ៛</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="main-btn">
+                    Place Order
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 QuickTech Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="/midterm.html/1.java/2.js"></script>
+
+</body>
+</html>
